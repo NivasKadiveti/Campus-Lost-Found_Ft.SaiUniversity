@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Campus Lost &amp; Found</title>
+  <meta name="description" content="Report lost and found items on campus, search listings and claim what is yours.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"><nav id="site-nav" class="nav" aria-label="Main navigation"></nav></header>
+  <main id="main" class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Lost something on campus? Start here.</h1>
+        <p>Students and staff post what they have lost or found. Search the listings, send a claim with details only the owner would know, and get your belongings back.</p>
+        <div class="row">
+          <a class="btn" href="/report.html">Report an item</a>
+          <a class="btn btn-outline" href="/browse.html">Browse all listings</a>
+        </div>
+      </div>
+      <form class="tag-panel stack" action="/browse.html" method="get" role="search">
+        <h2>Search listings</h2>
+        <div class="field">
+          <label for="q">What are you looking for?</label>
+          <input id="q" name="q" type="search" placeholder="Keys, bottle, laptop charger" maxlength="100">
+        </div>
+        <div class="field">
+          <label for="type">Show</label>
+          <select id="type" name="type">
+            <option value="">Lost and found items</option>
+            <option value="found">Found items only</option>
+            <option value="lost">Lost items only</option>
+          </select>
+        </div>
+        <button class="btn" type="submit">Search</button>
+      </form>
+    </section>
+
+    <section class="section" aria-labelledby="recent-title">
+      <div class="section-head">
+        <h2 id="recent-title">Recently reported</h2>
+        <a href="/browse.html">See all listings</a>
+      </div>
+      <div id="recent-status" aria-live="polite"></div>
+      <div id="recent-items" class="grid"></div>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <ol class="steps">
+        <li><h3>Create an account</h3><p>Sign up with your email so listings and claims are linked to you.</p></li>
+        <li><h3>Report or search</h3><p>Post an item you lost or found, or search the existing listings.</p></li>
+        <li><h3>Send a claim</h3><p>Describe the item in detail so the person holding it can check it is yours.</p></li>
+        <li><h3>Get it back</h3><p>When a claim is approved the listing is marked resolved.</p></li>
+      </ol>
+    </section>
+  </main>
+  <footer class="site-footer"><p>Sai University, Web Technology and Internet Programming project.</p></footer>
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>
