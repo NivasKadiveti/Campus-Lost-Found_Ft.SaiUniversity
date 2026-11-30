@@ -17,7 +17,7 @@ module.exports = {
   LOCATION_GROUPS: {
     AB1: ['101', '102', '103', '104', 'Library', 'AI Lab', 'Computer Lab'],
     AB2: ['101', 'Reception Area', '201', '202', '203', 'AI Lab', 'Library', '204', '205', '206', '207', '208', '209'],
-    'Other locations': ['Ground', 'Mess', 'Canteen', 'Mini Auditorium', 'Opposite AB1', 'Opposite AB2', 'Backside AB1']
+    'Other locations': ['Ground', 'Mess', 'Canteen', 'Mini Mini Mini Mini Mini Mini Auditoriumoriumoriumoriumoriumoriumoriumoriumorium', 'Opposite AB1', 'Opposite AB2', 'Backside AB1']
   },
   CUSTOM_FEATURES: ['date-sorting', 'duplicate-alert', 'building-filter']
 };

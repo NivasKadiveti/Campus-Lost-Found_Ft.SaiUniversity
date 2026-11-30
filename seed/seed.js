@@ -1,7 +1,4 @@
-// seed/seed.js - creates demo users, 12 sample items and 3 sample claims.
-// DEMO DATA ONLY. Items are flagged isDemo:true in the database.
-//   npm run seed         -> adds data only if no items exist yet
-//   npm run seed:reset   -> deletes ALL items and claims first, then re-seeds
+
 require('dotenv').config();
 const bcrypt = require('bcryptjs');
 const mongoose = require('mongoose');
@@ -43,19 +40,20 @@ async function run() {
   const anika = await ensureUser({ name: 'Anika Rao', email: 'anika@campus.test', password: DEMO_PASSWORD, role: 'user' });
   const rahul = await ensureUser({ name: 'Rahul Menon', email: 'rahul@campus.test', password: DEMO_PASSWORD, role: 'user' });
 
+  // [type, title, category, description, location, daysAgo, owner]
   const rows = [
-    ['found', 'Black Dell laptop charger', 'Electronics', 'Black 65W Dell laptop charger with a blue cable tie, found plugged in near the window seats.', 'Central Library', 2, anika],
-    ['lost', 'Blue steel water bottle', 'Other', 'Navy blue 750 ml steel bottle with a small dent near the base and a sticker of a mountain.', 'Sports Complex', 3, rahul],
-    ['found', 'Student ID card', 'ID & Cards', 'University ID card found on a bench. Name is partly faded, photo of a student with glasses.', 'Main Academic Block', 1, anika],
-    ['lost', 'Set of keys with red keychain', 'Keys', 'Three keys on a red fabric keychain with a small brass bell. Lost after evening class.', 'Computer Science Lab', 4, rahul],
-    ['found', 'Grey hoodie', 'Clothing & Accessories', 'Grey zip-up hoodie, size M, left on a chair. Has a pen in the pocket.', 'Cafeteria', 5, anika],
-    ['lost', 'Casio scientific calculator', 'Electronics', 'Casio fx-991EX calculator with my initials scratched on the back cover.', 'Main Academic Block', 6, rahul],
-    ['found', 'Black backpack with notebooks', 'Bags', 'Black backpack with three notebooks and a geometry box. No name inside.', 'Auditorium', 2, anika],
-    ['lost', 'Wireless earbuds in white case', 'Electronics', 'White earbuds case with a green silicone cover. Left earbud has a small scratch.', 'Hostel Block A', 7, rahul],
-    ['found', 'Data Structures textbook', 'Books & Stationery', 'Hardcover Data Structures textbook with sticky notes and a name written inside the first page.', 'Central Library', 8, anika],
-    ['lost', 'Football boots size 8', 'Sports Gear', 'Black and yellow football boots in a mesh bag, left near the changing room.', 'Sports Complex', 9, rahul],
-    ['found', 'Prescription glasses', 'Other', 'Black rectangular frame glasses in a brown case, found on a lab desk.', 'Computer Science Lab', 3, anika],
-    ['lost', 'Silver wrist watch', 'Clothing & Accessories', 'Silver analog watch with a brown leather strap, a gift from my father.', 'Administration Block', 12, rahul]
+    ['found', 'Black Dell laptop charger', 'Electronics', 'Black 65W Dell laptop charger with a blue cable tie, found plugged in near the window seats.', 'AB1 - Library', 2, anika],
+    ['lost', 'Blue steel water bottle', 'Other', 'Navy blue 750 ml steel bottle with a small dent near the base and a sticker of a mountain.', 'Ground', 3, rahul],
+    ['found', 'Student ID card', 'ID & Cards', 'University ID card found on a bench. Name is partly faded, photo of a student with glasses.', 'AB1 - 101', 1, anika],
+    ['lost', 'Set of keys with red keychain', 'Keys', 'Three keys on a red fabric keychain with a small brass bell. Lost after evening class.', 'AB1 - Computer Lab', 4, rahul],
+    ['found', 'Grey hoodie', 'Clothing & Accessories', 'Grey zip-up hoodie, size M, left on a chair. Has a pen in the pocket.', 'Canteen', 5, anika],
+    ['lost', 'Casio scientific calculator', 'Electronics', 'Casio fx-991EX calculator with my initials scratched on the back cover.', 'AB2 - 201', 6, rahul],
+    ['found', 'Black backpack with notebooks', 'Bags', 'Black backpack with three notebooks and a geometry box. No name inside.', 'Mini Auditorium', 2, anika],
+    ['lost', 'Wireless earbuds in white case', 'Electronics', 'White earbuds case with a green silicone cover. Left earbud has a small scratch.', 'Opposite AB2', 7, rahul],
+    ['found', 'Data Structures textbook', 'Books & Stationery', 'Hardcover Data Structures textbook with sticky notes and a name written inside the first page.', 'AB2 - Library', 8, anika],
+    ['lost', 'Football boots size 8', 'Sports Gear', 'Black and yellow football boots in a mesh bag, left near the changing room.', 'Ground', 9, rahul],
+    ['found', 'Prescription glasses', 'Other', 'Black rectangular frame glasses in a brown case, found on a lab desk.', 'AB2 - AI Lab', 3, anika],
+    ['lost', 'Silver wrist watch', 'Clothing & Accessories', 'Silver analog watch with a brown leather strap, a gift from my father.', 'AB2 - Reception Area', 12, rahul]
   ];
 
   const items = await Item.insertMany(
