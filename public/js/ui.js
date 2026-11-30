@@ -77,7 +77,7 @@ export function renderNav() {
   });
 
   const brand = el('a', { class: 'brand', href: '/index.html' },
-    el('img', { src: '/images/logo.png', alt: '', width: '36', height: '36' }),
+    el('img', { src: '/Images/logo.png', alt: '', width: '36', height: '36' }),
     el('span', { text: 'Campus Lost & Found' })
   );
   nav.replaceChildren(brand, toggle, list);
