@@ -76,7 +76,11 @@ export function renderNav() {
     toggle.setAttribute('aria-expanded', String(open));
   });
 
-  nav.replaceChildren(el('a', { class: 'brand', href: '/index.html', text: 'Campus Lost & Found' }), toggle, list);
+  const brand = el('a', { class: 'brand', href: '/index.html' },
+    el('img', { src: '/images/logo.svg', alt: '', width: '36', height: '36' }),
+    el('span', { text: 'Campus Lost & Found' })
+  );
+  nav.replaceChildren(brand, toggle, list);
 }
 
 // Sends visitors to the login page when a page needs an account
