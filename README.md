@@ -5,8 +5,8 @@ Sai University - Web Technology and Internet Programming - individual full-stack
 A responsive, database-driven web application where students report lost and found items, search and filter listings,
 submit claims and track recovery. Administrators manage listings, claims and statuses and see basic statistics.
 
-**Deployed URL:** _add your Render/Railway URL here after deployment_
-**GitHub repository:** _add your repository URL here_
+**Deployed URL:** https://campus-lost-found-ft-saiuniversity.onrender.com/
+**GitHub repository:** https://github.com/NivasKadiveti/Campus-Lost-Found_Ft.SaiUniversity
 
 ## Features
 
